@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadGen SaaS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 340px; min-height: 400px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; }
+
+    .header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: white;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo { width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; }
+    .header h1 { font-size: 16px; font-weight: 700; }
+    .header p { font-size: 11px; opacity: 0.8; }
+
+    .content { padding: 16px; }
+
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #dcfce7; color: #166534; padding: 4px 10px;
+      border-radius: 20px; font-size: 12px; font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .status-badge .dot { width: 6px; height: 6px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #d1d5db;
+      border-radius: 6px; font-size: 13px; color: #111827;
+      background: white; outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.1); }
+    textarea { resize: none; height: 60px; }
+
+    .btn {
+      width: 100%; padding: 10px; border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-primary { background: #1e40af; color: white; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+    .btn-secondary { background: #f1f5f9; color: #475569; margin-top: 8px; }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .auto-filled {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px;
+      padding: 10px; margin-bottom: 12px; font-size: 12px;
+    }
+    .auto-filled .label { color: #1e40af; font-weight: 600; margin-bottom: 4px; }
+    .auto-filled .company-name { font-size: 15px; font-weight: 700; color: #1e293b; }
+    .auto-filled .meta { color: #64748b; margin-top: 2px; }
+
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #1e293b; color: white; padding: 10px 16px;
+      border-radius: 8px; font-size: 13px; display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .toast.success { background: #166534; }
+    .toast.error { background: #991b1b; }
+    .toast.show { display: block; }
+
+    #login-section { padding: 20px; }
+    #login-section h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #1e293b; }
+
+    .not-logged { text-align: center; padding: 24px 16px; }
+    .not-logged p { color: #6b7280; font-size: 13px; margin-bottom: 14px; }
+
+    .tabs { display: flex; border-bottom: 1px solid #e5e7eb; margin-bottom: 14px; }
+    .tab { flex: 1; padding: 8px; text-align: center; font-size: 12px; font-weight: 500; cursor: pointer; color: #6b7280; border-bottom: 2px solid transparent; }
+    .tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">L</div>
+    <div>
+      <h1>LeadGen SaaS</h1>
+      <p>1-Click Lead Capture</p>
+    </div>
+  </div>
+
+  <!-- Not logged in -->
+  <div id="not-logged" class="content not-logged" style="display:none;">
+    <p>Login to your LeadGen account to start capturing leads.</p>
+    <button class="btn btn-primary" onclick="openDashboard()">Open Dashboard →</button>
+  </div>
+
+  <!-- Main capture form -->
+  <div id="main-content" class="content" style="display:none;">
+    <div class="status-badge">
+      <div class="dot"></div>
+      <span id="status-text">Ready to capture</span>
+    </div>
+
+    <!-- Auto-filled from page -->
+    <div class="auto-filled" id="auto-filled-section" style="display:none;">
+      <div class="label">✨ Auto-detected from page</div>
+      <div class="company-name" id="detected-name"></div>
+      <div class="meta" id="detected-meta"></div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('capture')">Capture Lead</div>
+      <div class="tab" onclick="switchTab('settings')">Settings</div>
+    </div>
+
+    <div id="tab-capture">
+      <div class="form-group">
+        <label>Company Name *</label>
+        <input type="text" id="company-name" placeholder="e.g. Acme Corp" />
+      </div>
+      <div class="form-group">
+        <label>Website</label>
+        <input type="text" id="company-website" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="company-email" placeholder="contact@company.com" />
+      </div>
+      <div class="form-group">
+        <label>Industry</label>
+        <input type="text" id="company-industry" placeholder="e.g. SaaS, Technology" />
+      </div>
+      <div class="form-group">
+        <label>Country</label>
+        <input type="text" id="company-country" placeholder="e.g. United States" />
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="company-notes" placeholder="Quick notes about this lead..."></textarea>
+      </div>
+      <button class="btn btn-primary" id="save-btn" onclick="saveLead()">
+        💾 Save Lead to LeadGen
+      </button>
+      <button class="btn btn-secondary" onclick="autofillFromPage()">
+        🔄 Re-detect from Page
+      </button>
+    </div>
+
+    <div id="tab-settings" style="display:none;">
+      <div class="form-group">
+        <label>API URL</label>
+        <input type="text" id="api-url" placeholder="http://localhost:8000" />
+      </div>
+      <div class="form-group">
+        <label>Auth Token</label>
+        <input type="password" id="auth-token" placeholder="Paste your access token" />
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      <button class="btn btn-secondary" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
