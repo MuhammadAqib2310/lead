@@ -8,6 +8,7 @@ from app.api.v1.endpoints import (
     admin, favorites, search_history, webhooks, import_leads, pipeline, outreach, scraper,
 )
 from app.api.v1.endpoints import team, email_verify, integrations, duplicate_detection, reports, data_enrichment
+from app.api.v1.endpoints import contacts
 
 api_router = APIRouter()
 
@@ -37,3 +38,4 @@ api_router.include_router(integrations.router,          prefix="/integrations", 
 api_router.include_router(duplicate_detection.router,   prefix="/duplicates",        tags=["Duplicate Detection"])
 api_router.include_router(reports.router,               prefix="/reports",           tags=["Reports & Analytics"])
 api_router.include_router(data_enrichment.router,       prefix="/enrichment",        tags=["Data Enrichment"])
+api_router.include_router(contacts.router,              prefix="/contacts",           tags=["Contact Search"])

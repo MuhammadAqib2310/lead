@@ -12,6 +12,7 @@ from app.models.company import Company
 from app.models.export import Export
 from app.models.subscription import Subscription
 from app.services.export_service import export_csv, export_excel, export_json, export_pdf
+from app.core.notify import create_notification
 from datetime import datetime
 
 router = APIRouter()
@@ -71,6 +72,15 @@ def export_leads(
     )
     db.add(exp)
     db.commit()
+
+    # Notify user
+    create_notification(
+        db, current_user.id,
+        title="Export Complete",
+        message=f"Your {format.upper()} export of {len(companies)} leads is ready.",
+        type="success",
+        link="/dashboard/export",
+    )
 
     filename = f"leads_{datetime.utcnow().strftime('%Y%m%d_%H%M%S')}.{EXTENSIONS[format]}"
     return Response(

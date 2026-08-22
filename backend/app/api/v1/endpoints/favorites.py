@@ -8,6 +8,7 @@ from app.core.deps import get_current_active_user
 from app.models.user import User
 from app.models.favorite import Favorite
 from app.models.company import Company
+from app.core.notify import create_notification
 
 router = APIRouter()
 
@@ -36,6 +37,13 @@ def add_favorite(company_id: int, db: Session = Depends(get_db),
     fav = Favorite(user_id=current_user.id, company_id=company_id)
     db.add(fav)
     db.commit()
+    create_notification(
+        db, current_user.id,
+        title="Lead Saved to Favorites",
+        message=f"{company.name} added to your favorites.",
+        type="success",
+        link="/dashboard/favorites",
+    )
     return {"message": "Added to favorites"}
 
 

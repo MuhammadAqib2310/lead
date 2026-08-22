@@ -76,6 +76,12 @@ export const leadsApi = {
   getContacts: (id: number) => api.get(`/companies/${id}/contacts`),
 };
 
+// --- Contacts (People Search) ---
+export const contactsApi = {
+  search: (params: any) => api.get("/contacts/search", { params }),
+  getTitles: () => api.get("/contacts/titles"),
+};
+
 // --- AI ---
 export const aiApi = {
   coldEmail: (data: any) => api.post("/ai/cold-email", data),

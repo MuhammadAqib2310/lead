@@ -66,6 +66,7 @@ const NAV_GROUPS: NavGroup[] = [
     defaultOpen: true,
     items: [
       { href: "/dashboard/search",      icon: Search,   label: "Lead Search" },
+      { href: "/dashboard/contacts",    icon: Users,    label: "Contact Search", badge: "New" },
       { href: "/dashboard/companies",   icon: Building2, label: "Companies" },
       { href: "/dashboard/prospecting", icon: Globe,    label: "Web Prospecting" },
     ],

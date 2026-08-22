@@ -325,7 +325,7 @@ export default function SearchPage() {
               {activeQuery?.country && <span> in <span className="text-blue-600 font-medium">{countryFlag(activeQuery.country)} {activeQuery.country}</span></span>}
               {activeQuery?.industry && <span> · {activeQuery.industry}</span>}
             </span>
-            <a href={`http://localhost:8000/api/v1/export?format=csv&country=${activeQuery?.country || ""}&keyword=${activeQuery?.keyword || ""}&limit=500`}
+            <a href={`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1"}/export?format=csv&country=${activeQuery?.country || ""}&keyword=${activeQuery?.keyword || ""}&limit=500`}
               target="_blank" rel="noreferrer"
               className="flex items-center gap-1 px-3 py-1.5 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors text-xs">
               <Download size={13} /> Export CSV
