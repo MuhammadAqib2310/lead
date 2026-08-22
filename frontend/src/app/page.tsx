@@ -1,5 +1,18 @@
 import Link from "next/link";
-import { LandingNav } from "@/components/landing-nav";
+import dynamic from "next/dynamic";
+
+const LandingNav = dynamic(
+  () => import("@/components/landing-nav").then((m) => ({ default: m.LandingNav })),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex gap-3">
+        <Link href="/login" className="px-4 py-2 rounded-lg hover:bg-white/10 transition-colors text-sm">Login</Link>
+        <Link href="/register" className="px-4 py-2 bg-blue-400 text-blue-950 rounded-lg font-semibold hover:bg-blue-300 transition-colors text-sm">Start Free →</Link>
+      </div>
+    ),
+  }
+);
 
 const features = [
   { icon: "🔍", title: "Smart Lead Search", desc: "Filter by industry, location, company size, revenue, and more with powerful AI-driven search." },
@@ -69,10 +82,9 @@ export default function LandingPage() {
           </Link>
           <Link href="/login"
             className="px-8 py-4 border border-blue-400 rounded-xl font-semibold text-lg hover:bg-blue-800/50 transition-colors">
-            View Demo
+            Sign In
           </Link>
         </div>
-        {/* Trust badges */}
         <div className="flex items-center justify-center gap-6 mt-12 flex-wrap">
           {["✅ No credit card required", "🔒 SOC2 Compliant", "⚡ Setup in 2 minutes", "🌍 Trusted by 500+ teams"].map(b => (
             <span key={b} className="text-sm text-blue-300">{b}</span>
@@ -95,22 +107,6 @@ export default function LandingPage() {
               <p className="text-blue-300 text-sm leading-relaxed">{f.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Demo Video Placeholder */}
-      <section className="container mx-auto py-16 px-6">
-        <div className="bg-blue-800/30 border border-blue-700 rounded-3xl p-12 text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-indigo-600/10" />
-          <div className="relative z-10">
-            <div className="w-16 h-16 bg-blue-400 rounded-full flex items-center justify-center mx-auto mb-4 cursor-pointer hover:bg-blue-300 transition-colors">
-              <svg className="w-7 h-7 text-blue-950 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </div>
-            <h3 className="text-2xl font-bold mb-2">See LeadGen in Action</h3>
-            <p className="text-blue-300">Watch how to find 100 qualified leads in under 5 minutes</p>
-          </div>
         </div>
       </section>
 
@@ -184,7 +180,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Banner */}
+      {/* CTA */}
       <section className="container mx-auto py-16 px-6">
         <div className="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-12 text-center">
           <h2 className="text-4xl font-black mb-4">Ready to Find Your Next Customer?</h2>
