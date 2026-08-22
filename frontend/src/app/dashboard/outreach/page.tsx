@@ -13,9 +13,11 @@ const STATUS_CONFIG: any = {
   bounced: { label: "Bounced", color: "bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-400",       icon: XCircle },
 };
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+
 const api = (path: string, opts?: RequestInit) => {
   const token = localStorage.getItem("access_token");
-  return fetch(`http://localhost:8000/api/v1${path}`, {
+  return fetch(`${API_BASE}${path}`, {
     ...opts,
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}`, ...opts?.headers },
   }).then(r => r.json());

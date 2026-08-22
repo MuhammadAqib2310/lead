@@ -29,7 +29,8 @@ export function Header({ title }: { title?: string }) {
   const { data: unread } = useQuery({
     queryKey: ["unread-notifications"],
     queryFn: async () => {
-      const res = await fetch("http://localhost:8000/api/v1/notifications/unread-count", {
+      const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+      const res = await fetch(`${API_BASE}/notifications/unread-count`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const d = await res.json();

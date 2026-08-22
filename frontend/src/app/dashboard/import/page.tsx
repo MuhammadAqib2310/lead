@@ -34,8 +34,8 @@ export default function ImportPage() {
       const token = localStorage.getItem("access_token");
       const form  = new FormData();
       form.append("file", file);
-
-      const res = await fetch("http://localhost:8000/api/v1/import/csv", {
+      const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+      const res = await fetch(`${API_BASE}/import/csv`, {
         method:  "POST",
         headers: { Authorization: `Bearer ${token}` },
         body:    form,
@@ -53,7 +53,8 @@ export default function ImportPage() {
   };
 
   const downloadTemplate = () => {
-    window.open("http://localhost:8000/api/v1/import/csv/template", "_blank");
+    const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+    window.open(`${API_BASE}/import/csv/template`, "_blank");
   };
 
   return (

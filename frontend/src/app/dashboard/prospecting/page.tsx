@@ -23,9 +23,11 @@ interface ScrapeResult {
   error: string | null;
 }
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+
 const api = async (path: string, body: any) => {
   const token = localStorage.getItem("access_token");
-  const res = await fetch(`http://localhost:8000/api/v1${path}`, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
     body: JSON.stringify(body),
