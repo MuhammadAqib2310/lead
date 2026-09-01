@@ -6,6 +6,7 @@ __pycache__/
 *.db
 *.sqlite3
 venv/
+venv312/
 .venv/
 
 # Node

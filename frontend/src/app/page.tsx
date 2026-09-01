@@ -1,18 +1,5 @@
 import Link from "next/link";
-import dynamic from "next/dynamic";
-
-const LandingNav = dynamic(
-  () => import("@/components/landing-nav").then((m) => ({ default: m.LandingNav })),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex gap-3">
-        <Link href="/login" className="px-4 py-2 rounded-lg hover:bg-white/10 transition-colors text-sm">Login</Link>
-        <Link href="/register" className="px-4 py-2 bg-blue-400 text-blue-950 rounded-lg font-semibold hover:bg-blue-300 transition-colors text-sm">Start Free →</Link>
-      </div>
-    ),
-  }
-);
+import { LandingNav } from "@/components/landing-nav";
 
 const features = [
   { icon: "🔍", title: "Smart Lead Search", desc: "Filter by industry, location, company size, revenue, and more with powerful AI-driven search." },

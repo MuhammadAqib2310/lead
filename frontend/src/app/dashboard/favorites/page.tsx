@@ -2,7 +2,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { favoritesApi } from "@/lib/api";
-import { Heart, Trash2, Globe, Building2, ExternalLink } from "lucide-react";
+import { Heart, Trash2, Globe, Building2, Search } from "lucide-react";
 import toast from "react-hot-toast";
 import Link from "next/link";
 
@@ -36,19 +36,29 @@ export default function FavoritesPage() {
       )}
 
       {!isLoading && (!favorites || favorites.length === 0) && (
-        <div className="text-center py-20 text-gray-400">
-          <Heart size={48} className="mx-auto mb-3 opacity-20" />
-          <p className="text-lg font-medium">No favorites yet</p>
-          <p className="text-sm">Heart a company from search results to save it here</p>
-          <Link href="/dashboard/search" className="inline-flex items-center gap-1 mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">
-            Search Leads
+        <div className="flex flex-col items-center justify-center py-24 text-center">
+          <div className="relative mb-5">
+            <div className="w-20 h-20 bg-gradient-to-br from-pink-500/15 to-red-500/15 rounded-2xl flex items-center justify-center border border-pink-200/50 dark:border-pink-500/20">
+              <Heart size={36} className="text-pink-500" />
+            </div>
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-400 rounded-full opacity-60 blur-[2px]" />
+          </div>
+          <h2 className="text-lg font-semibold text-gray-800 dark:text-white mb-1.5">No favorites yet</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs mb-5">
+            Heart any company from search results to save it here for quick access
+          </p>
+          <Link
+            href="/dashboard/search"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors shadow-sm shadow-blue-500/20"
+          >
+            <Search size={15} /> Search Leads
           </Link>
         </div>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {favorites?.map((fav: any) => (
-          <div key={fav.id} className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-5 hover:shadow-md transition-shadow group">
+          <div key={fav.id} className="bg-white dark:bg-[#141b2d] rounded-2xl border border-gray-100 dark:border-white/[0.07] p-5 hover:border-pink-200 dark:hover:border-pink-500/20 hover:shadow-md hover:shadow-pink-500/5 transition-all duration-150 group">
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-gradient-to-br from-pink-500 to-red-500 rounded-lg flex items-center justify-center text-white font-bold text-sm">

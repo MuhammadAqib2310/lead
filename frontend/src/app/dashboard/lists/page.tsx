@@ -107,9 +107,16 @@ export default function SavedListsPage() {
         <div className="lg:col-span-1 space-y-2">
           {isLoading && [...Array(3)].map((_, i) => <div key={i} className="h-20 skeleton rounded-xl" />)}
           {!isLoading && (!lists || lists.length === 0) && (
-            <div className="text-center py-12 text-gray-400">
-              <List size={40} className="mx-auto mb-2 opacity-30" />
-              <p className="text-sm">No lists yet. Create one!</p>
+            <div className="flex flex-col items-center justify-center py-12 text-center">
+              <div className="w-14 h-14 bg-blue-50 dark:bg-blue-500/10 rounded-2xl flex items-center justify-center mb-3 border border-blue-100 dark:border-blue-500/20">
+                <List size={24} className="text-blue-500" />
+              </div>
+              <p className="font-medium text-gray-700 dark:text-gray-300 text-sm">No lists yet</p>
+              <p className="text-xs text-gray-400 mt-0.5">Create a list to organize your leads</p>
+              <button onClick={() => setShowCreate(true)}
+                className="mt-3 flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 text-white text-xs font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+                <Plus size={12} /> New List
+              </button>
             </div>
           )}
           {lists?.map((list: any) => (

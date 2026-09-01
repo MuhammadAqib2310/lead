@@ -45,3 +45,11 @@ def get_current_superuser(current_user: User = Depends(get_current_active_user))
     if not current_user.is_superuser:
         raise HTTPException(status_code=403, detail="Not enough privileges")
     return current_user
+
+
+def get_current_admin_user(current_user: User = Depends(get_current_active_user)) -> User:
+    """Allow admin or superuser access."""
+    from app.models.user import UserRole
+    if current_user.role not in (UserRole.admin,) and not getattr(current_user, "is_superuser", False):
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return current_user

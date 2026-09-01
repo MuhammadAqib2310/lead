@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useUIStore } from "@/lib/store";
 import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
+import { CommandPalette } from "@/components/command-palette";
 import { cn } from "@/lib/utils";
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -31,8 +32,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   if (!authorized) return null;
 
   return (
-    <div className="min-h-screen bg-[#f0f2f7] dark:bg-[#080b12]">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-slate-100 dark:bg-none dark:bg-[#080b12]">
       <Sidebar />
+      <CommandPalette />
       <div className={cn(
         "transition-all duration-300 ease-in-out min-h-screen",
         sidebarOpen ? "ml-[220px]" : "ml-[56px]"

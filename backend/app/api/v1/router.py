@@ -9,6 +9,7 @@ from app.api.v1.endpoints import (
 )
 from app.api.v1.endpoints import team, email_verify, integrations, duplicate_detection, reports, data_enrichment
 from app.api.v1.endpoints import contacts
+from app.api.v1.endpoints import lead_discovery
 
 api_router = APIRouter()
 
@@ -39,3 +40,4 @@ api_router.include_router(duplicate_detection.router,   prefix="/duplicates",   
 api_router.include_router(reports.router,               prefix="/reports",           tags=["Reports & Analytics"])
 api_router.include_router(data_enrichment.router,       prefix="/enrichment",        tags=["Data Enrichment"])
 api_router.include_router(contacts.router,              prefix="/contacts",           tags=["Contact Search"])
+api_router.include_router(lead_discovery.router,        prefix="/discovery",          tags=["Lead Discovery"])
