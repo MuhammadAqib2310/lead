@@ -15,15 +15,15 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     ALGORITHM: str = "HS256"
 
-    # Database
-    DATABASE_URL: str = "postgresql://postgres:password@db:5432/leadgen"
+    # Database - Railway injects DATABASE_URL automatically
+    DATABASE_URL: str = "sqlite:///./leadgen.db"
 
-    # Redis
-    REDIS_URL: str = "redis://redis:6379/0"
+    # Redis (optional - Railway Redis plugin se milega)
+    REDIS_URL: str = "redis://localhost:6379/0"
 
     # Celery
-    CELERY_BROKER_URL: str = "redis://redis:6379/0"
-    CELERY_RESULT_BACKEND: str = "redis://redis:6379/0"
+    CELERY_BROKER_URL: str = "redis://localhost:6379/0"
+    CELERY_RESULT_BACKEND: str = "redis://localhost:6379/0"
 
     # CORS
     BACKEND_CORS_ORIGINS: List[str] = [
